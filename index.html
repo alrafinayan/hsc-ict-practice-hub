@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC ICT Practice Hub — Chapters 1–6 MCQ Practice &amp; Exam</title>
+<meta name="description" content="Free offline MCQ practice for Bangladeshi HSC ICT students: chapters 1–6, timed exams, per-chapter mastery dashboard, bookmarks and notes.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ICT</span>
+      <div>
+        <strong>HSC ICT Practice Hub</strong>
+        <small>Chapters 1–6 · MCQ practice &amp; timed exam</small>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Main sections">
+      <button class="tab is-active" data-tab="dashboard" role="tab" aria-selected="true">Dashboard</button>
+      <button class="tab" data-tab="practice" role="tab" aria-selected="false">Practice</button>
+      <button class="tab" data-tab="exam" role="tab" aria-selected="false">Exam</button>
+      <button class="tab" data-tab="notes" role="tab" aria-selected="false">Notes</button>
+      <button class="tab" data-tab="data" role="tab" aria-selected="false">My Data</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= Dashboard ================= -->
+  <section id="panel-dashboard" class="panel is-active" aria-label="Dashboard">
+    <div class="hero">
+      <div>
+        <h1>Master HSC ICT, chapter by chapter.</h1>
+        <p>36 board-style MCQs with explanations, instant-feedback practice, a timed
+           exam mode, and a mastery dashboard that shows exactly which chapter
+           needs work. Everything runs offline and your progress stays on this device.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="practice">Start practising</button>
+          <button class="btn" data-goto="exam">Take a timed exam</button>
+        </div>
+      </div>
+      <div class="hero-stats" id="overall-stats" aria-live="polite"></div>
+    </div>
+
+    <h2 class="section-title">Chapter mastery</h2>
+    <div id="chapter-cards" class="chapter-grid"></div>
+
+    <h2 class="section-title">Recent exams</h2>
+    <div id="exam-history" class="card"></div>
+  </section>
+
+  <!-- ================= Practice ================= -->
+  <section id="panel-practice" class="panel" aria-label="Practice">
+    <h1 class="page-title">Practice mode</h1>
+    <p class="muted">Pick an answer to get instant feedback and an explanation.
+       Bookmark tricky questions to revisit them later.</p>
+    <div class="filters card">
+      <label>Chapter
+        <select id="practice-chapter"></select>
+      </label>
+      <label class="grow">Search questions
+        <input id="practice-search" type="search" placeholder="e.g. binary, HTML, primary key…">
+      </label>
+      <label class="check">
+        <input id="practice-bookmarked" type="checkbox"> Bookmarked only
+      </label>
+      <span id="practice-count" class="muted" aria-live="polite"></span>
+    </div>
+    <div id="practice-list" class="question-list"></div>
+  </section>
+
+  <!-- ================= Exam ================= -->
+  <section id="panel-exam" class="panel" aria-label="Exam">
+    <h1 class="page-title">Timed exam mode</h1>
+    <div id="exam-setup" class="card">
+      <p class="muted">Board-style conditions: one minute per question, no feedback
+         until you submit. The standard paper is 25 questions in 25 minutes.</p>
+      <div class="filters">
+        <label>Chapter
+          <select id="exam-chapter"></select>
+        </label>
+        <label>Questions
+          <select id="exam-count">
+            <option value="10">10 questions · 10 min</option>
+            <option value="25" selected>25 questions · 25 min</option>
+            <option value="36">36 questions · 36 min (full bank)</option>
+          </select>
+        </label>
+        <button id="exam-start" class="btn btn-primary">Start exam</button>
+      </div>
+      <p id="exam-setup-note" class="muted"></p>
+    </div>
+
+    <div id="exam-running" class="hidden">
+      <div class="exam-bar card">
+        <span id="exam-progress-text"></span>
+        <span id="exam-timer" class="timer" aria-live="polite">25:00</span>
+        <button id="exam-submit" class="btn btn-primary">Submit exam</button>
+      </div>
+      <div id="exam-list" class="question-list"></div>
+    </div>
+
+    <div id="exam-result" class="hidden"></div>
+  </section>
+
+  <!-- ================= Notes ================= -->
+  <section id="panel-notes" class="panel" aria-label="Notes">
+    <h1 class="page-title">Personal notes</h1>
+    <p class="muted">One note space per chapter — formulas, shortcuts, mistakes to avoid.
+       Saved automatically on this device.</p>
+    <div id="notes-list" class="notes-grid"></div>
+  </section>
+
+  <!-- ================= Data ================= -->
+  <section id="panel-data" class="panel" aria-label="My data">
+    <h1 class="page-title">My data</h1>
+    <div class="card stack">
+      <p>Progress, bookmarks, notes and exam history are stored in your browser
+         (<code>localStorage</code>). Export a backup before switching devices,
+         then import it there — importing merges with existing progress instead
+         of overwriting it.</p>
+      <div class="row">
+        <button id="export-btn" class="btn btn-primary">Export progress (JSON)</button>
+        <label class="btn file-btn">Import progress
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </label>
+        <button id="reset-btn" class="btn btn-danger">Reset all progress</button>
+      </div>
+      <p id="data-message" class="muted" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>HSC ICT Practice Hub — built for Bangladeshi HSC students. Works offline;
+     no account, no tracking. Progress never leaves your device unless you export it.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
